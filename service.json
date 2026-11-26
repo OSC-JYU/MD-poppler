@@ -13,14 +13,23 @@
     ],
     "set_disabled": 0,
     "source_url": "https://poppler.freedesktop.org/",
-    "description": "Text, page images, embedded images and document information from PDF pages, with the Poppler PDF tools. (Imported PDFs are split into pages by PyPDF.)",
+    "description": "Text, page images, embedded images and document information from PDF pages, with the Poppler PDF tools. Works on the pages of a PDF split by PyPDF.",
     "tasks": {
         "pdf2text": {
             "output_set": "texts of PDF",
             "name": "Extract text from PDF",
             "description": "The text layer of the page as a .txt file. Digital PDFs only: scanned pages have no text layer (render them as images and use OCR).",
             "info": "Text extracted from input PDF file",
-            "behaviour": "one-to-many"
+            "behaviour": "one-to-many",
+            "params_help": {
+                "pages": {
+                    "name": "Pages",
+                    "help": "Process only these pages of the original PDF, for example 1-5,8,10- . Empty means all pages of the set.",
+                    "default": "",
+                    "format": "page_range",
+                    "filter": "set_pages"
+                }
+            }
         },
         "pdf2images": {
             "output_set": "PDF as images",
@@ -35,6 +44,13 @@
                     "name": "Resolution (dpi)",
                     "help": "Dots per inch of the image, 72-600. Use 300 for OCR of small print.",
                     "default": "150"
+                },
+                "pages": {
+                    "name": "Pages",
+                    "help": "Process only these pages of the original PDF, for example 1-5,8,10- . Empty means all pages of the set.",
+                    "default": "",
+                    "format": "page_range",
+                    "filter": "set_pages"
                 }
             },
             "info": "Rendered image from input PDF file",
@@ -46,13 +62,31 @@
             "name": "Extract images from PDF",
             "description": "The images embedded in the page, each at its original resolution, as PNG files. A page can have none or many.",
             "info": "Embedded images extracted from input PDF file",
-            "behaviour": "one-to-many"
+            "behaviour": "one-to-many",
+            "params_help": {
+                "pages": {
+                    "name": "Pages",
+                    "help": "Process only these pages of the original PDF, for example 1-5,8,10- . Empty means all pages of the set.",
+                    "default": "",
+                    "format": "page_range",
+                    "filter": "set_pages"
+                }
+            }
         },
         "pdfinfo": {
             "name": "PDF info",
             "description": "Document information as a text file: title, author, creator, creation and change dates, page size, PDF version and more.",
             "info": "Information of the PDF file",
-            "behaviour": "one-to-one"
+            "behaviour": "one-to-one",
+            "params_help": {
+                "pages": {
+                    "name": "Pages",
+                    "help": "Process only these pages of the original PDF, for example 1-5,8,10- . Empty means all pages of the set.",
+                    "default": "",
+                    "format": "page_range",
+                    "filter": "set_pages"
+                }
+            }
         },
         "thumbnail": {
             "params": {

@@ -110,8 +110,9 @@ Multipart form-data fields:
 }
 ```
 
-Every imported PDF is split into pages (MD-pypdf_fs), so each task reads page 1 of its input;
-there are no page-range params. Params are read by name (`resolution` for `pdf2images`, the
+Poppler tasks run on the pages made by MD-pypdf_fs, so each task reads page 1 of its input.
+The `pages` range of the descriptor is applied by MessyDesk, which picks the pages of a set before
+queueing and does not send the param on. Params are read by name (`resolution` for `pdf2images`, the
 thumbnail resolutions for `thumbnail`); anything else is ignored.
 
 Supported task ids:

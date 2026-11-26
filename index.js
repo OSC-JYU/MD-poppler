@@ -606,8 +606,8 @@ if (require.main === module) {
 }
 
 
-// Every imported PDF is split into pages (MD-pypdf_fs), so the input is one page: the handlers
-// read page 1 and take no page range. Task params are read by name; the rest are ignored.
+// The input is a page made by MD-pypdf_fs: the handlers read page 1. A page range is applied
+// by MessyDesk before the jobs are queued. Task params are read by name; the rest are ignored.
 async function PDFToText(filepath, params, outputDir, responseBase, message) {
     const options = { firstPageToConvert: 1, lastPageToConvert: 1 };
 

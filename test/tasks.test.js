@@ -50,12 +50,16 @@ async function run(task, params) {
     }
 }
 
-test('the descriptor offers the user tasks without page ranges, and hides thumbnail', () => {
+test('the descriptor offers the user tasks with a set page range, and hides thumbnail', () => {
     const offered = Object.entries(service.tasks).filter(([, t]) => t.filter !== 'internal').map(([id]) => id);
     assert.deepEqual(offered.sort(), ['pdf2images', 'pdf2text', 'pdfimages', 'pdfinfo']);
     assert.equal(service.id, 'md-poppler');
     for (const task of Object.values(service.tasks)) {
         assert.ok(!JSON.stringify(task).includes('PageToConvert'));
+    }
+    // MessyDesk applies the range to the pages of a set; the handlers never get it
+    for (const id of offered) {
+        assert.deepEqual([service.tasks[id].params_help.pages.format, service.tasks[id].params_help.pages.filter], ['page_range', 'set_pages']);
     }
 });
 

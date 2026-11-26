@@ -8,8 +8,12 @@ For a broader overview of how the platform interacts with document formats, plea
 
 ## When to use which
 
-PDFs are split into pages when you import them (by **PyPDF**), so Poppler always works on one page
-at a time; run its crunchers on a single page or on the set of pages.
+Poppler works on one page at a time, so first split the PDF into pages with **PyPDF → Split PDF to
+pages**. Then run its crunchers on a single page or on the set of pages.
+
+On a set of pages you can give **Pages**, a range such as `1-5,8,10-`. It uses the page numbers of
+the original PDF, not the place of the page in the set, and only those pages are processed. Leave
+it empty to process the whole set.
 
 | To get | Use |
 |---|---|
